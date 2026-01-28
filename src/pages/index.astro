@@ -1,49 +1,220 @@
 ---
-import BaseHead from '../components/BaseHead.astro';
-import Footer from '../components/Footer.astro';
-import Header from '../components/Header.astro';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import "../styles/global.css";
+import FlashLight from "../components/FlashLight.jsx";
+
+const aboutText = `
+Hi, I'm Naomi Ann Pierce, a fifth-year Computer Engineering Co-op student at Memorial University of Newfoundland.
+My focus lies in front-end development, where I love transforming ideas into clean, user-centered UI/UX experiences.
+`;
 ---
 
-<!doctype html>
-<html lang="en">
-	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-	</head>
-	<body>
-		<Header />
-		<main>
-			<h1>🧑‍🚀 Hello, Astronaut!</h1>
-			<p>
-				Welcome to the official <a href="https://astro.build/">Astro</a> blog starter template. This
-				template serves as a lightweight, minimally-styled starting point for anyone looking to build
-				a personal website, blog, or portfolio with Astro.
-			</p>
-			<p>
-				This template comes with a few integrations already configured in your
-				<code>astro.config.mjs</code> file. You can customize your setup with
-				<a href="https://astro.build/integrations">Astro Integrations</a> to add tools like Tailwind,
-				React, or Vue to your project.
-			</p>
-			<p>Here are a few ideas on how to get started with the template:</p>
-			<ul>
-				<li>Edit this page in <code>src/pages/index.astro</code></li>
-				<li>Edit the site header items in <code>src/components/Header.astro</code></li>
-				<li>Add your name to the footer in <code>src/components/Footer.astro</code></li>
-				<li>Check out the included blog posts in <code>src/content/blog/</code></li>
-				<li>Customize the blog post page layout in <code>src/layouts/BlogPost.astro</code></li>
-			</ul>
-			<p>
-				Have fun! If you get stuck, remember to
-				<a href="https://docs.astro.build/">read the docs</a>
-				or <a href="https://astro.build/chat">join us on Discord</a> to ask questions.
-			</p>
-			<p>
-				Looking for a blog template with a bit more personality? Check out
-				<a href="https://github.com/Charca/astro-blog-template">astro-blog-template</a>
-				by <a href="https://twitter.com/Charca">Maxi Ferreira</a>.
-			</p>
-		</main>
-		<Footer />
-	</body>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <title>Naomi Ann Pierce · Portfolio</title>
+    <meta name="description" content="Portfolio of Naomi Ann Pierce" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Script font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playball&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body class="text-slate-900 wavy-border relative overflow-x-hidden">
+
+    <!-- gradient background  -->
+    <canvas id="gradient-bg" class="fixed inset-0 -z-10"></canvas>
+
+    <!-- Flashlight -->
+    <FlashLight client:load />
+
+    <!-- Animated Gradient  -->
+    <script is:inline>
+      const COLORS = [
+        [255, 214, 225],
+        [255, 237, 200],
+        [255, 246, 225],
+        [255, 200, 220],
+      ];
+
+      const canvas = document.getElementById("gradient-bg");
+      const ctx = canvas.getContext("2d");
+
+      let w, h;
+      let blobs = [];
+
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+
+        blobs = Array(4).fill(0).map((_, i) => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.max(w, h) * 0.7,
+          color: COLORS[i],
+          dx: (Math.random() - 0.5) * 0.1,
+          dy: (Math.random() - 0.5) * 0.1,
+        }));
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+
+        blobs.forEach((b) => {
+          const g = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r);
+          g.addColorStop(0, `rgba(${b.color[0]},${b.color[1]},${b.color[2]},0.8)`);
+          g.addColorStop(1, `rgba(${b.color[0]},${b.color[1]},${b.color[2]},0)`);
+
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, w, h);
+
+          b.x += b.dx;
+          b.y += b.dy;
+
+          if (b.x - b.r > w) b.x = -b.r;
+          if (b.x + b.r < 0) b.x = w + b.r;
+          if (b.y - b.r > h) b.y = -b.r;
+          if (b.y + b.r < 0) b.y = h + b.r;
+        });
+
+        requestAnimationFrame(draw);
+      }
+
+      window.addEventListener("resize", resize);
+      resize();
+      draw();
+    </script>
+
+    <!-- Top Icons -->
+    <header class="absolute top-10 right-14 flex gap-5 z-50">
+      <!-- LinkedIn -->
+      <a href="https://www.linkedin.com/in/naomiannpierce/" target="_blank" class="hover:opacity-70">
+        <svg width="26" height="26" fill="#c6487a" viewBox="0 0 16 16">
+          <path d="M1.146 1.146C.577 1.715.577 2.577 1.146 3.146S2.577 3.715 3.146 3.146 3.715 1.715 3.146 1.146 1.715.577 1.146 1.146zM.5 4.5h3v11h-3v-11zM7.5 4.5h2.839v1.569h.04C11 5.25 12 4.5 13.5 4.5c2.17 0 3 1.586 3 4.134V15.5h-3V9.285c0-1.482-.03-3.285-2.065-3.285-2.07 0-2.389 1.62-2.389 3.276V15.5h-3v-11z"/>
+        </svg>
+      </a>
+
+     <!-- GitHub -->
+      <a href="https://github.com/napierce" target="_blank" class="hover:opacity-70">
+        <svg width="26" height="26" fill="#c6487a" viewBox="0 0 16 16">
+          <path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 005.47 7.59c.4.07.55-.17.55-.38V13.4c-2.23.49-2.7-1.07-2.7-1.07-.36-.93-.89-1.18-.89-1.18-.73-.5.06-.49.06-.49.81.06 1.24.84 1.24.84.72 1.23 1.89.88 2.35.67.07-.52.28-.88.5-1.08C3.73 10.8 1.5 10 1.5 7.06c0-1.1.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.64 0 0 .83-.27 2.73 1.02A9.3 9.3 0 018 3.58c.84.004 1.68.11 2.47.32 1.9-1.29 2.73-1.02 2.73-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.69 0 2.94-2.23 3.74-4.55 3.96.29.25.54.73.54 1.48v2.2c0 .21.15.45.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/>
+        </svg>
+      </a>
+
+      <!-- Resume -->
+      <a href="/Resume'26.pdf" target="_blank" class="hover:opacity-70">
+        <svg width="26" height="26" fill="#c6487a" viewBox="0 0 16 16">
+          <path d="M4 0h6l4 4v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2z"/>
+          <path d="M10 0v4h4"/>
+        </svg>
+      </a>
+    </header>
+
+    <div class="mx-auto max-w-5xl px-4 pb-16 relative">
+
+      <!-- Title -->
+      <section class="relative flex flex-col items-center pt-20">
+        <div class="absolute -top-10 -left-28 h-[520px] w-[520px] rounded-full bg-[#f5bfd7] opacity-70"></div>
+        <div class="absolute top-40 -right-20 h-[580px] w-[580px] rounded-full bg-[#e5a3c6] opacity-70"></div>
+
+        <h1 class="relative z-10 mb-4 text-5xl text-center" style="font-family:'Playball', cursive;">
+          Naomi Ann Pierce
+        </h1>
+
+        <div class="relative z-10 mt-4 mx-auto max-w-[650px] rounded-[20px] border-[6px] border-[#c6487a] bg-pink-100 shadow-xl overflow-hidden">
+          <img src="/naomi.jpg" alt="Naomi Ann Pierce" class="block w-full h-auto object-contain" />
+        </div>
+      </section>
+
+      <div class="mt-28"></div>
+
+      <!-- About Me -->
+      <section class="w-full bg-[#e790b3] py-16">
+        <h2 class="text-4xl text-center mb-10" style="font-family:'Playball', cursive;">About Me</h2>
+
+        <div class="flex justify-center">
+          <div class="max-w-3xl rounded-[999px] border-[4px] border-[#c6487a] bg-white px-14 py-14 text-center shadow-md">
+            <p class="text-xl leading-relaxed" style="font-family:'Playball', cursive;">
+              {aboutText}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <div class="mt-20"></div>
+
+      <!-- 📒 Experience -->
+      <section id="experience" class="w-full pb-28">
+        <h2 class="text-4xl text-center mb-10" style="font-family:'Playball', cursive;">
+          Experience
+        </h2>
+
+        <div class="mx-auto max-w-4xl">
+          <div class="relative rounded-[32px] bg-[#fffaf4]/95 shadow-xl border border-pink-200 px-12 py-14 overflow-hidden rotate-[0.8deg]">
+
+            <!-- Holes -->
+            <div class="absolute left-6 top-10 w-5 h-5 rounded-full bg-white shadow-inner border border-pink-200"></div>
+            <div class="absolute left-6 top-36 w-5 h-5 rounded-full bg-white shadow-inner border border-pink-200"></div>
+            <div class="absolute left-6 top-64 w-5 h-5 rounded-full bg-white shadow-inner border border-pink-200"></div>
+
+            <!-- Corner loop -->
+            <div class="absolute top-0 right-0 w-20 h-20 bg-white/70 backdrop-blur-md border-l border-b border-pink-300 rounded-bl-3xl shadow-md rotate-[3deg]"></div>
+
+            <!-- Lines -->
+            <div
+              class="pointer-events-none absolute inset-y-10 left-0 right-0 opacity-50"
+              style="
+                background-image: linear-gradient(
+                  to bottom,
+                  rgba(249, 210, 229, 0.7) 1px,
+                  transparent 1px
+                );
+                background-size: 100% 32px;
+              "
+            ></div>
+
+            <!-- Margin line -->
+            <div class="absolute inset-y-10 left-24 w-[2px] bg-pink-400/80"></div>
+
+            <!-- Notebook content -->
+            <div class="relative pl-32 space-y-12">
+
+				    <!-- Avalon -->
+              <article>
+                <h3 class="text-2xl font-semibold text-slate-800">Software Co-op</h3>
+                <p class="mt-1 text-sm uppercase tracking-wide text-pink-700">
+                  Avalon Holographics · Jan–Apr 2025, Sept–Dec 2025
+                </p>
+                <ul class="mt-4 space-y-2 text-[15px] leading-relaxed text-slate-700">
+                  <li>• Debugged and resolved (C++) 50+ reported issues within 3D rendering applications related to GUI, rendering, and UX.</li>
+                  <li>• Led end-to-end UI/UX redesigns for two 3D rendering applications by gathering user requirements and performing UX research; implemented redesigned menu and tool bar systems, integrated additional GUI elements, added theme support, and produced an updated logo style.</li>
+                  <li>• Refactored existing code with a modular design approach in mind, building reusable components to simplify future updates and improve maintainability.</li>
+                </ul>
+              </article>
+              
+              <!-- Bell -->
+              <article>
+                <h3 class="text-2xl font-semibold text-slate-800">National Transport Network Manager Intern</h3>
+                <p class="mt-1 text-sm uppercase tracking-wide text-pink-700">
+                  Bell Canada Enterprises · Jan–Apr 2023, Sept–Dec 2023, May–Aug 2024
+                </p>
+                <ul class="mt-4 space-y-2 text-[15px] leading-relaxed text-slate-700">
+                  <li>• Network Optimization: Led the augmentation and deployment of 100+ transport network elements, contributing to an increase in network efficiency.</li>
+                  <li>• Design Integration: Collaborated with cross-functional teams in designing and implementing network solutions, enhancing system performance and reliability.</li>
+                  <li>• Network Cleanup: Executed a comprehensive network cleanup, resulting in a reduction of incomplete jobs.</li>
+                  <li>• Circuit Design: Aided in the development of various circuit designs, optimizing configurations for better performance and scalability.</li>
+				   <li>• Work Plan Development: Finalized detailed work plans, ensuring timely project completion.</li> 
+				   <li>• Specification Analysis: Conducted in-depth analysis of technical specifications, identifying key components and ensuring accurate implementation.</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </body>
 </html>
