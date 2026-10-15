@@ -11,14 +11,14 @@ interface Props {
 const { title, company, link, length, desc, image } = Astro.props;
 ---
 
-<article class="rounded-2xl border border-pink-100/70 bg-white/70 p-4 shadow-sm backdrop-blur">
+<article class="rounded-[24px] border border-white/20 bg-white/10 p-4 shadow-[0_18px_55px_rgba(58,12,42,0.25),inset_0_1px_0_rgba(255,255,255,0.22)] backdrop-blur-2xl">
   <header class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
     <div class="space-y-0.5">
-      <h3 class="text-base font-semibold text-slate-900">
+      <h3 class="text-base font-semibold text-white">
         {title}
       </h3>
       {company && (
-        <p class="text-xs text-pink-700">
+        <p class="text-xs text-pink-100/90">
           {link ? (
             <a href={link} target="_blank" class="hover:underline">
               {company}
@@ -29,16 +29,16 @@ const { title, company, link, length, desc, image } = Astro.props;
         </p>
       )}
     </div>
-    {length && <p class="text-[11px] uppercase tracking-wide text-slate-500">{length}</p>}
+    {length && <p class="text-[11px] uppercase tracking-wide text-white/55">{length}</p>}
   </header>
 
   {image && (
-    <div class="mt-3 overflow-hidden rounded-xl">
+    <div class="mt-3 overflow-hidden rounded-[18px] border border-white/15 bg-white/10 shadow-[0_14px_32px_rgba(0,0,0,0.22)]">
       <img src={image} alt={title} class="h-40 w-full object-cover" />
     </div>
   )}
 
-  <p class="mt-3 text-sm leading-relaxed text-slate-700">
+  <p class="mt-3 text-sm leading-relaxed text-white/75">
     {desc}
   </p>
 

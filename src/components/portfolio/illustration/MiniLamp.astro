@@ -1,0 +1,15 @@
+---
+interface Props { color?: string; scope?: 'workstation' | 'listening'; label?: string; }
+const { color = 'var(--yellow)', scope = 'workstation', label = 'Workstation desk lamp' } = Astro.props;
+const controlAttributes = { [`data-${scope}-control`]: 'lamp' };
+---
+<button disabled type="button" class="mini-lamp" {...controlAttributes} aria-label={label} title="Toggle desk lamp" aria-pressed="false" style={`--lamp-color:${color}`}>
+  <svg viewBox="0 0 95 125" aria-hidden="true" focusable="false">
+    <ellipse cx="49" cy="113" rx="23" ry="8" fill="#464b36" />
+    <path d="M49 109V64L34 43" fill="none" stroke="#555b43" stroke-width="5" stroke-linecap="round" />
+    <circle cx="49" cy="65" r="5" fill="#7c8061" />
+    <path d="M27 23Q50 14 63 47L25 62Q14 38 27 23Z" fill="var(--lamp-color)" stroke="#b9a064" stroke-width="1.2" />
+    <path d="M25 61L63 47" stroke="#8e7e49" stroke-width="2" />
+    <path class="mini-lamp-bulb" d="M32 61Q43 69 52 53" fill="#fff0b3" />
+  </svg>
+</button>

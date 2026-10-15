@@ -1,0 +1,30 @@
+---
+// Fictional UI primitives illustrate interaction, without depicting an Avalon product.
+const primitives = [
+  { kind: 'toolbar', x: -24, y: -25, turn: -10 },
+  { kind: 'tabs', x: 25, y: -18, turn: 13 },
+  { kind: 'panel', x: -30, y: 12, turn: -8 },
+  { kind: 'button', x: 32, y: -5, turn: 18 },
+  { kind: 'viewport', x: 14, y: 27, turn: -6 },
+  { kind: 'menu', x: -17, y: 28, turn: 12 },
+];
+---
+<div class="mini-monitor" data-project-depth="1.3" role="group" aria-label="Illustrated monitor with a fictional technical interface">
+  <div class="mini-monitor-frame">
+    <div class="mini-screen">
+      <div class="mini-ui-guides" aria-hidden="true"></div>
+      {primitives.map(primitive => <div class={`mini-ui-piece mini-ui-${primitive.kind}`} style={`--piece-x:${primitive.x}px;--piece-y:${primitive.y}px;--piece-turn:${primitive.turn}deg`} aria-hidden="true">
+        {primitive.kind === 'toolbar' && <><span></span><span></span><span></span><i></i></>}
+        {primitive.kind === 'tabs' && <><span></span><span></span><span></span></>}
+        {primitive.kind === 'panel' && <><i></i><i></i><i></i><i></i></>}
+        {primitive.kind === 'button' && <span></span>}
+        {primitive.kind === 'viewport' && <svg viewBox="0 0 120 75" focusable="false"><path class="mini-view-grid" d="M9 58L57 34L112 61M25 66L69 43M44 73L83 53M9 58L65 75M25 50L91 75" fill="none" stroke="currentColor" stroke-width=".6" /><g class="mini-view-object"><path d="M43 26L64 16L85 27L64 38Z" /><path d="M43 26V49L64 61V38ZM64 38L85 27V49L64 61Z" /><path d="M64 16V38" fill="none" /></g></svg>}
+        {primitive.kind === 'menu' && <><i></i><i></i><i></i></>}
+      </div>)}
+      <button disabled class="mini-ui-theme" type="button" data-workstation-control="theme" aria-label="Monitor dark mode" aria-pressed="false"><span aria-hidden="true"></span></button>
+      <button disabled class="mini-viewport-control" type="button" data-workstation-control="viewport" aria-label="Filled viewport object" aria-pressed="false"><span aria-hidden="true"></span></button>
+    </div>
+    <span class="mini-monitor-indicator" aria-hidden="true"></span>
+  </div>
+  <div class="mini-monitor-neck" aria-hidden="true"></div><div class="mini-monitor-foot" aria-hidden="true"></div>
+</div>

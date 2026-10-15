@@ -1,0 +1,26 @@
+---
+import ProfileIcon from './ProfileIcon.astro';
+import { profile } from '../../data/portfolio';
+---
+<header class="site-header">
+  <div class="nav-shell container">
+    <div class="brand"><a class="wordmark" href="#top" aria-label="Naomi Ann, back to top">Naomi Ann</a><button class="wordmark-dot" type="button" aria-label="Animate decorative shapes" data-dot-trigger>.</button></div>
+    <nav aria-label="Main navigation">
+      <a href="#about" data-nav>About</a>
+      <a href="#experience" data-nav>Experience</a>
+      <a href="#work" data-nav>Projects</a>
+      <a href="#contact" data-nav>Contact</a>
+    </nav>
+    <div class="header-profile-links" role="group" aria-label="Professional profiles and résumé">
+      <a class="header-icon-link" href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+        <ProfileIcon kind="linkedin" />
+      </a>
+      <a class="header-icon-link" href={profile.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+        <ProfileIcon kind="github" />
+      </a>
+      <a class="header-icon-link" href={profile.resume} target="_blank" rel="noopener noreferrer" aria-label="Résumé" title="Résumé">
+        <ProfileIcon kind="resume" />
+      </a>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,24 @@
+---
+import { toolkit } from '../../data/portfolio';
+import SectionHeading from './SectionHeading.astro';
+import InteractiveShape from './InteractiveShape.astro';
+const groups = [...toolkit, { name: 'Human languages', items: ['English', 'French'] }];
+---
+<section id="skills" class="toolkit-section section container" data-chapter="toolkit" aria-labelledby="toolkit-heading">
+  <SectionHeading number="04" label="Skills &amp; tools" />
+  <div class="toolkit-grid">
+    <div class="toolkit-header">
+      <h2 id="toolkit-heading">Skills<br /><em>&amp; tools.</em></h2>
+      <div class="toolkit-composition" data-interaction>
+        <InteractiveShape kind="arch" class="toolkit-arch" color="var(--pink)" size="220px" rotation={38} scroll={20} scrollTurn={-12} behavior="drift" intensity={0} depth={-6} />
+        <InteractiveShape kind="checker" class="toolkit-checker" color="var(--terracotta)" size="240px" rotation={-12} scroll={-30} scrollTurn={18} behavior="tilt" draggable intensity={0} depth={8} />
+        <InteractiveShape kind="spark" class="toolkit-spark" color="var(--yellow)" size="115px" rotation={16} behavior="repel" intensity={0} depth={-10} />
+        <InteractiveShape kind="squiggle" class="toolkit-thread" color="var(--olive)" size="180px" rotation={-18} intensity={0} depth={0} />
+      </div>
+    </div>
+    <dl class="toolkit-list">{groups.map((group, i) => <div class={`toolkit-group toolkit-group-${i}`}>
+      <dt><span class="toolkit-index" aria-hidden="true">0{i + 1}</span>{group.name}<span class="toolkit-group-mark" aria-hidden="true"></span></dt>
+      <dd><ul class="toolkit-tags" aria-label={group.name}>{group.items.map(item => <li><span>{item}</span></li>)}</ul></dd>
+    </div>)}</dl>
+  </div>
+</section>

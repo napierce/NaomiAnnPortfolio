@@ -1,0 +1,46 @@
+---
+import { Image } from 'astro:assets';
+import { education } from '../../data/portfolio';
+import portrait from '../../../public/naomi.jpg';
+import AutumnLeaves from './AutumnLeaves.astro';
+import AboutDiorama from './AboutDiorama.astro';
+import SectionHeading from './SectionHeading.astro';
+import InteractiveShape from './InteractiveShape.astro';
+---
+<section id="about" class="about-section section container" data-chapter="about" aria-labelledby="about-heading">
+  <InteractiveShape kind="petal" class="about-paper" color="var(--forest)" size="540px" scroll={-80} scrollTurn={20} rotation={-12} intensity={0} depth={0} />
+  <AutumnLeaves />
+  <SectionHeading number="01" label="About" />
+  <div class="about-grid">
+    <div class="about-intro" data-reveal data-interaction>
+      <h2 id="about-heading" class="about-title">About <em>me.</em></h2>
+      <div class="about-portrait"><InteractiveShape kind="leaf" class="portrait-leaf" scroll={-20} scrollTurn={-8} color="var(--forest)" size="230px" behavior="tilt" depth={5} rotation={-32} intensity={0} /><InteractiveShape kind="checker" class="portrait-checker" color="var(--terracotta)" size="85px" rotation={8} behavior="tilt" depth={-4} intensity={0} /><Image src={portrait} alt="Naomi Ann Pierce" width={480} format="webp" quality={80} loading="lazy" /><span class="portrait-caption">Naomi Ann Pierce<br /><span>Software Developer<br />From Harbour Breton,<br />Newfoundland &amp; Labrador</span></span></div>
+      <div class="about-story">
+        <p>I’m a software developer and Computer Engineering graduate. At Avalon Holographics, I work on C++ software, UI/UX, and a shared design system.</p>
+        <p>I’m especially interested in frontend development, interaction design, and making complex software easier to use. I also contribute to Earworm with its development team, mainly on the frontend.</p>
+        <p class="about-personal">Outside work, I love making art, baking, and spending time with my dogs, Cooper and Enzo.</p>
+      </div>
+      <div class="education">
+        <svg class="education-mark" viewBox="0 0 54 64" fill="none" aria-hidden="true" focusable="false">
+          <path d="M4 20C12 16 19 17 27 23C35 17 43 16 50 20V51C41 48 35 49 27 54C19 49 12 48 4 51Z" fill="var(--cream)" stroke="var(--forest)" stroke-width="1.4" stroke-linejoin="round" />
+          <path d="M27 23V54M11 28L20 31M11 35L20 38M34 31L43 28M34 38L43 35" stroke="var(--forest)" stroke-width="1.2" stroke-linecap="round" />
+          <path d="M36 18V35L40 31L44 33V17" fill="var(--terracotta)" />
+          <path d="M8 9C12 2 20 4 23 10" stroke="var(--olive)" stroke-width="1.2" stroke-linecap="round" />
+          <path d="M12 5L10 13L18 10" fill="var(--yellow)" />
+        </svg>
+        <div class="education-copy">
+          <p class="eyebrow">Education <span aria-hidden="true">/</span> {education.dates}</p>
+          <h3>{education.university}</h3>
+          <p>{education.degree}<br />{education.program}</p>
+          <details><summary>Relevant coursework <span aria-hidden="true">+</span></summary><p>{education.courses.join(' · ')}</p></details>
+        </div>
+      </div>
+    </div>
+    <div class="about-studio" data-reveal data-interaction>
+      <svg class="about-studio-ground" viewBox="0 0 600 440" fill="none" aria-hidden="true" focusable="false"><path d="M51 152C66 68 163 96 229 57C317 7 380 80 462 96C546 111 572 181 543 258C521 315 569 354 485 382C404 408 349 373 270 397C180 425 152 361 87 335C23 311 27 238 51 152Z" fill="#e5bc8e" opacity=".35" /><path d="M15 324C95 273 123 391 215 365S367 368 459 322S553 343 590 294" stroke="var(--olive)" stroke-width="1.4" opacity=".35" /></svg>
+      <InteractiveShape kind="flower" class="about-flower" scroll={35} scrollTurn={-20} behavior="orbit" size="115px" rotation={15} intensity={0} depth={5} />
+      <AboutDiorama />
+    </div>
+  </div>
+  <InteractiveShape kind="squiggle" class="about-thread" color="var(--forest)" size="240px" rotation={-26} intensity={0} depth={0} />
+</section>

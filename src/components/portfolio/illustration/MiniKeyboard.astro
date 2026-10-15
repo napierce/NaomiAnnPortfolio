@@ -1,0 +1,8 @@
+---
+const keys = Array.from({length: 18}, (_, i) => i);
+const keycaps = ['pink', 'cream', 'lavender', 'yellow', 'sage', 'pink', 'cream', 'sage', 'pink', 'lavender', 'yellow', 'cream', 'yellow', 'lavender', 'cream', 'pink', 'sage', 'lavender'];
+---
+<button disabled type="button" class="mini-keyboard" data-workstation-control="keyboard" aria-label="Press the multicolor keyboard">
+  <span class="mini-keys" aria-hidden="true">{keys.map(i => <span class:list={['mini-key', `mini-key--${keycaps[i]}`, { 'mini-key--accent': i === 2 || i === 10 }]}></span>)}</span>
+  <span class="mini-spacebar" aria-hidden="true"></span>
+</button>

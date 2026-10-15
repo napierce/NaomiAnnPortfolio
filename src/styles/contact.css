@@ -1,0 +1,43 @@
+/* A letter, a stamp and two graphic forms make one composed contact vignette. */
+.contact-section { padding-bottom: 100px; }
+.contact-inner > .section-label { margin-bottom: 30px; }
+.contact-layout { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(30px, 6vw, 85px); align-items: center; }
+.contact-copy { position: relative; z-index: 2; min-width: 0; }
+.contact-section h2 { font-size: clamp(58px, 7vw, 100px); line-height: 1; }
+.contact-section h2 em { color: #a6543d; }
+.contact-section h2 em::after { height: 4px; background: var(--pink); bottom: 0; }
+.contact-email { font-size: clamp(17px, 1.6vw, 20px); letter-spacing: 0; gap: 22px; margin-top: 34px; min-height: 44px; border-color: #7c806180; }
+.contact-email > span { font-size: 20px; }
+.contact-links { margin-top: 22px; gap: 12px 24px; font-size: 13px; }
+.contact-links a { gap: 9px; }
+.contact-link-icon { display: grid; place-items: center; width: 44px; height: 44px; flex-shrink: 0; border: 1px solid #a79c8666; border-radius: 50%; transition: background-color 180ms, border-color 180ms, transform 180ms; }
+.contact-link-icon .profile-icon { width: 18px; height: 18px; }
+.contact-links a:hover .contact-link-icon { background: #efa7b526; border-color: currentColor; transform: translateY(-2px); }
+.contact-composition { position: relative; isolation: isolate; width: 100%; max-width: 500px; aspect-ratio: 1.15; justify-self: end; }
+.contact-postal-thread { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: -2; }
+.contact-paper-backing { position: absolute; width: 66%; height: 65%; left: 14%; top: 23%; background: #e7c76f; border-radius: 45% 45% 4% 4%; transform: rotate(-14deg); z-index: -1; }
+.contact-envelope { position: absolute; width: 88%; left: 0; top: 20%; transform: rotate(-7deg); transition: transform 450ms var(--ease-out); }
+.contact-envelope > svg { width: 100%; overflow: visible; filter: drop-shadow(0 12px 10px #5f493b12); }
+.contact-letter { transition: transform 450ms var(--ease-out); }
+.contact-envelope:hover, .contact-envelope:focus-visible { transform: rotate(-3deg) translateY(-4px); }
+.contact-envelope:hover .contact-letter, .contact-envelope:focus-visible .contact-letter { transform: translateY(-20px); }
+.contact-composition .contact-postal-flower { position: absolute; width: 37%; right: 0; top: -3%; z-index: -1; }
+.contact-composition .contact-postal-checker { position: absolute; width: 28%; right: -1%; bottom: 3%; z-index: 2; pointer-events: none; }
+@media (max-width: 850px) {
+  .contact-layout { gap: 24px; }
+  .contact-section h2 { font-size: clamp(58px, 8vw, 76px); }
+  .contact-links { gap: 4px 18px; }
+}
+@media (max-width: 600px) {
+  .contact-section { padding-bottom: 65px; }
+  .contact-layout { grid-template-columns: 1fr; gap: 36px; }
+  .contact-section h2 { font-size: clamp(58px, 14vw, 78px); }
+  .contact-email { margin-top: 24px; font-size: 17px; }
+  .contact-links { margin-top: 17px; gap: 10px 18px; }
+  .contact-composition { width: min(100%, 360px); margin-right: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-envelope, .contact-letter, .contact-link-icon { transition: none; }
+  .contact-envelope:hover, .contact-envelope:focus-visible { transform: rotate(-7deg); }
+  .contact-envelope:hover .contact-letter, .contact-envelope:focus-visible .contact-letter, .contact-links a:hover .contact-link-icon { transform: none; }
+}

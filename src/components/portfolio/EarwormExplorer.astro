@@ -1,0 +1,33 @@
+---
+interface Screen { src: string; alt: string; label: string; detail: string; }
+interface Props { screens: Screen[]; }
+const { screens } = Astro.props;
+---
+<section class="earworm-screen-browser" aria-labelledby="earworm-screens-heading" data-screen-browser>
+  <header class="earworm-explorer-header">
+    <div class="earworm-browser-copy"><p class="eyebrow">Earworm / The interface</p><h4 id="earworm-screens-heading">App views<span aria-hidden="true">.</span></h4></div>
+  </header>
+  <div class="earworm-explorer-layout">
+    <div class="earworm-screen-controls" role="group" aria-label="Choose an Earworm screen" hidden>
+      {screens.map((screen, i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} aria-controls={`earworm-screen-${i}`} data-screen-choice={i}>
+        <span class="earworm-view-index" aria-hidden="true">0{i + 1}</span><span data-screen-label>{screen.label}</span><span class="earworm-view-arrow" aria-hidden="true">↗</span>
+      </button>)}
+    </div>
+    <div class="earworm-preview-stage">
+      <div class="earworm-screen-panels" id="earworm-selected-screen">
+        {screens.map((screen, i) => <figure id={`earworm-screen-${i}`} data-screen-panel={i}>
+          <a href={screen.src} target="_blank" rel="noopener noreferrer" aria-label={`Open full-size screenshot: ${screen.label}`}>
+            <img src={screen.src} srcset={`${screen.src.replace('.webp', '-720.webp')} 720w, ${screen.src} 1260w`} sizes="(max-width: 600px) 230px, 260px" alt={screen.alt} width="1260" height="2736" loading="lazy" />
+          </a>
+          <figcaption><strong>{screen.label}</strong><span>{screen.detail}</span></figcaption>
+        </figure>)}
+      </div>
+      <div class="earworm-preview-navigation" data-screen-navigation hidden>
+        <button type="button" data-screen-step="-1" aria-label="Previous Earworm screen"><span aria-hidden="true">←</span></button>
+        <span class="earworm-view-count" data-screen-count aria-hidden="true">01 / {String(screens.length).padStart(2, '0')}</span>
+        <button type="button" data-screen-step="1" aria-label="Next Earworm screen"><span aria-hidden="true">→</span></button>
+      </div>
+      <p class="earworm-screen-status" role="status" aria-live="polite" aria-atomic="true" data-screen-status></p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,51 @@
+/* Autumn stays local to the studio: warm paper, wood, olive and dried-leaf colors. */
+.about-section { --forest: #525c3e; --olive: #737747; --terracotta: #a85d3f; --yellow: #c59c3e; --pink: #c58b6a; --sage-mid: #a39c6a; --wood: #a5744f; }
+.about-section::before { background: radial-gradient(ellipse at 65% 40%, #d29a5840, transparent 70%), radial-gradient(ellipse at 9% 30%, #8a8d5426, transparent 55%); }
+.about-section .about-title em { color: #a2583d; }
+.about-section .portrait-leaf { opacity: .38; }
+.about-section .portrait-checker { color: #ae6c42; }
+.about-section .about-studio-ground > path:first-child { fill: #cb9a60; opacity: .28; }
+.about-section .about-grid, .about-section > .section-label { position: relative; z-index: 1; }
+.about-autumn-leaves { --leaf-fall: 1000px; position: absolute; inset: 0; overflow: clip; pointer-events: none; z-index: 0; animation-play-state: paused; container-type: size; }
+.autumn-leaf { position: absolute; top: -70px; display: block; opacity: .65; animation: autumn-drift var(--leaf-duration) linear var(--leaf-delay) infinite; animation-play-state: inherit; }
+.autumn-leaf:nth-of-type(3n) { animation-name: autumn-crosswind; }
+.autumn-leaf > svg { width: 100%; height: auto; animation: autumn-tumble var(--leaf-flutter) ease-in-out var(--leaf-delay) infinite; animation-play-state: inherit; }
+.autumn-branch { position: absolute; width: min(29%, 330px); height: auto; opacity: .7; }
+.autumn-branch--upper { right: -55px; top: -28px; }
+.autumn-branch--lower { left: -80px; bottom: -12px; width: min(26%, 280px); transform: rotate(180deg); opacity: .55; }
+@supports (height: 1cqh) {
+  .autumn-leaf { --leaf-fall: calc(100cqh + 160px); }
+}
+@keyframes autumn-drift {
+  0% { transform: translate3d(-35px, 0, 0); opacity: 0; }
+  8% { opacity: .65; }
+  28% { transform: translate3d(calc(var(--leaf-drift) * .55), calc(var(--leaf-fall) * .28), 0); }
+  53% { transform: translate3d(calc(var(--leaf-drift) * .15 - 30px), calc(var(--leaf-fall) * .53), 0); }
+  78% { transform: translate3d(calc(var(--leaf-drift) * .85), calc(var(--leaf-fall) * .78), 0); opacity: .65; }
+  100% { transform: translate3d(var(--leaf-drift), var(--leaf-fall), 0); opacity: 0; }
+}
+@keyframes autumn-crosswind {
+  0% { transform: translate3d(40px, 0, 0); opacity: 0; }
+  8% { opacity: .65; }
+  25% { transform: translate3d(calc(var(--leaf-drift) * .2 - 35px), calc(var(--leaf-fall) * .25), 0); }
+  52% { transform: translate3d(calc(var(--leaf-drift) * .8 + 25px), calc(var(--leaf-fall) * .52), 0); }
+  76% { transform: translate3d(calc(var(--leaf-drift) * .4), calc(var(--leaf-fall) * .76), 0); opacity: .65; }
+  100% { transform: translate3d(var(--leaf-drift), var(--leaf-fall), 0); opacity: 0; }
+}
+@keyframes autumn-tumble {
+  0%, 100% { transform: rotate(-30deg) scaleX(1); }
+  25% { transform: rotate(28deg) scaleX(.65); }
+  55% { transform: rotate(110deg) scaleX(.95); }
+  80% { transform: rotate(45deg) scaleX(.75); }
+}
+@media (max-width: 600px) {
+  .autumn-leaf { max-width: 27px; }
+  .autumn-leaf:nth-of-type(n + 11) { display: none; }
+  .autumn-branch--upper { width: 42%; right: -35px; }
+  .autumn-branch--lower { width: 38%; left: -55px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .autumn-leaf { animation: none; top: var(--leaf-rest); opacity: .45; }
+  .autumn-leaf > svg { animation: none; }
+  .autumn-leaf:nth-of-type(n + 7) { display: none; }
+}

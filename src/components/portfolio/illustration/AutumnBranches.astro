@@ -1,0 +1,22 @@
+---
+import AutumnLeaf from './AutumnLeaf.astro';
+const foliage = [
+  { x: 160, y: 15, scale: .5, angle: -30, color: '#d99b49' },
+  { x: 189, y: 60, scale: .55, angle: -55, color: '#a9b496' },
+  { x: 240, y: 112, scale: .6, angle: 18, color: '#d3a4a0' },
+  { x: 252, y: 170, scale: .46, angle: -17, color: '#cf795c' },
+  { x: 82, y: 77, scale: .55, angle: -42, color: '#527762' },
+  { x: 94, y: 130, scale: .42, angle: -17, color: '#d5a253' },
+  { x: 148, y: 237, scale: .5, angle: -65, color: '#a9b496' },
+  { x: 158, y: 276, scale: .48, angle: -15, color: '#ce7b60' },
+  { x: 70, y: 236, scale: .5, angle: 22, color: '#d3a4a0' },
+];
+---
+{['upper', 'lower'].map(position => <svg class={`autumn-branch autumn-branch--${position}`} viewBox="0 0 300 330" fill="none" aria-hidden="true" focusable="false">
+  <g stroke="#786047" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M302-8C273 24 259 54 240 75S215 116 205 130S156 163 137 184S116 232 98 260" stroke-width="2.5" />
+    <path d="M240 75Q203 81 164 51M205 130Q245 140 272 188M137 184Q117 139 82 108M98 260Q140 253 171 296" stroke-width="1.5" />
+    <path d="M216 79L209 54M246 147L269 139M115 137L110 111M147 260L171 247" stroke-width="1" />
+  </g>
+  {foliage.map((leaf, i) => <g transform={`translate(${leaf.x} ${leaf.y}) rotate(${leaf.angle}) scale(${leaf.scale})`} style={`color:${leaf.color}`}><AutumnLeaf kind={i % 3 === 0 ? 'pointed' : i % 3 === 1 ? 'lobed' : 'curled'} /></g>)}
+</svg>)}

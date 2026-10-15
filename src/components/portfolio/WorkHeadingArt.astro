@@ -1,0 +1,9 @@
+---
+import InteractiveShape from './InteractiveShape.astro';
+---
+<div class="experience-heading-art" data-interaction>
+  <svg class="work-heading-thread" viewBox="0 0 360 180" fill="none" aria-hidden="true" focusable="false"><path d="M2 148C60 178 92 61 149 80S222 177 290 139S310 51 365 51" stroke="var(--olive)" stroke-width="1.7" stroke-linecap="round" /></svg>
+  <InteractiveShape kind="checker" class="work-heading-checker" color="var(--terracotta)" size="145px" rotation={-12} behavior="tilt" depth={7} intensity={0} draggable />
+  <InteractiveShape kind="pill" class="work-heading-pill" color="var(--pink)" size="210px" rotation={-30} behavior="drift" depth={-5} intensity={0} />
+  <InteractiveShape kind="spark" class="work-heading-spark" color="var(--yellow)" size="95px" rotation={15} behavior="repel" depth={-9} intensity={0} />
+</div>

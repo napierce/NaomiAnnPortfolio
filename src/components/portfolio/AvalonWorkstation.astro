@@ -1,0 +1,22 @@
+---
+import MiniMonitor from './illustration/MiniMonitor.astro';
+import MiniKeyboard from './illustration/MiniKeyboard.astro';
+import MiniMouse from './illustration/MiniMouse.astro';
+---
+<span class="workstation-origin" data-assembly-origin aria-hidden="true"></span>
+<div class="avalon-workstation" data-workstation data-assembly data-monitor-theme="light" data-viewport-filled="false" role="group" aria-label="Interactive illustrated desk with one landscape monitor, multicolor keyboard, and pink wireless vertical mouse">
+  <svg class="workstation-desk" viewBox="0 0 440 365" aria-hidden="true" focusable="false">
+    <ellipse cx="230" cy="326" rx="173" ry="20" fill="#25231f" opacity=".045" />
+    <path class="workstation-surface" d="M25 248L252 176L421 242L195 316Z" fill="#dcd8c6" />
+    <path d="M25 248V257L195 326V316Z" fill="#adaf96" /><path d="M195 316L421 242V251L195 326Z" fill="#c3c5ad" />
+    <path d="M52 266V323L61 327V270M397 259V316L387 320V263" fill="#7c8061" />
+    <path d="M205 327V354L214 350V323" fill="#656d4d" />
+    <!-- Notebook, pencil, and a small technical model. -->
+    <path d="M67 245L104 233L143 249L108 262Z" fill="#c9795f" /><path d="M73 243L104 234L136 248L107 258Z" fill="#f7f3ea" /><path d="M82 244L106 253M89 241L117 251" stroke="#b5ad98" stroke-width="1" />
+    <path d="M72 261L105 275" stroke="#25231f" stroke-width="3" stroke-linecap="round" /><path d="M67 259L72 261" stroke="#c7a17a" stroke-width="3" />
+    <path d="M345 263L359 256L374 263L360 270Z" fill="#efa7b5" /><path d="M345 263V280L360 287V270Z" fill="#c9795f" /><path d="M360 270L374 263V280L360 287Z" fill="#d79aa6" />
+  </svg>
+  <MiniMonitor />
+  <MiniKeyboard />
+  <MiniMouse />
+</div>

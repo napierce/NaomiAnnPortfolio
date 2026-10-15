@@ -1,0 +1,23 @@
+---
+import AutumnLeaf from './illustration/AutumnLeaf.astro';
+import AutumnBranches from './illustration/AutumnBranches.astro';
+const colors = ['#cf795c', '#527762', '#d7a04b', '#a9b496', '#d3a4a0', '#a77a51'];
+const kinds = ['lobed', 'pointed', 'curled'] as const;
+const leaves = Array.from({ length: 18 }, (_, i) => ({
+  kind: kinds[(i + Math.floor(i / colors.length)) % kinds.length],
+  x: `${4 + (i * 29) % 94}%`,
+  rest: `${9 + (i * 13) % 78}%`,
+  size: [31, 37, 25, 42, 29, 34][i % 6],
+  color: colors[i % colors.length],
+  duration: 19 + (i * 7) % 15,
+  delay: -(i * 3.7 + 2),
+  drift: i % 3 === 0 ? -95 - i * 4 : 100 + i * 8,
+  flutter: 10 + i % 8,
+}));
+---
+<div class="about-autumn-leaves" data-ambient aria-hidden="true">
+  <AutumnBranches />
+  {leaves.map(leaf => <span class="autumn-leaf" style={`left:${leaf.x};width:${leaf.size}px;color:${leaf.color};--leaf-rest:${leaf.rest};--leaf-duration:${leaf.duration}s;--leaf-delay:${leaf.delay}s;--leaf-drift:${leaf.drift}px;--leaf-flutter:${leaf.flutter}s;`}>
+    <AutumnLeaf kind={leaf.kind} />
+  </span>)}
+</div>

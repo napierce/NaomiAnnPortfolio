@@ -1,0 +1,18 @@
+---
+interface Props { kind: 'forest-tech' | 'tech-music' | 'music-travel'; }
+const { kind } = Astro.props;
+---
+<div class={`world-transition world-transition--${kind}`} aria-hidden="true">
+  <svg viewBox="0 0 600 120" fill="none" focusable="false">
+    {kind === 'forest-tech' && <><path d="M5 100C42 20 132 98 171 47S235 3 273 43L300 70H592" stroke="var(--forest)" stroke-width="1.7" /><path d="M83 62Q70 23 104 24Q131 46 83 62Z" fill="var(--sage-mid)" /><rect x="399" y="59" width="48" height="22" rx="4" fill="var(--olive)" /><circle cx="505" cy="70" r="9" fill="var(--yellow)" /><path d="M546 59H572V81H546Z" fill="var(--terracotta)" /></>}
+    {kind === 'tech-music' && <>
+      <rect x="32" y="23" width="78" height="23" rx="11.5" fill="var(--terracotta)" />
+      <rect x="62" y="52" width="78" height="23" rx="4" fill="var(--pink)" />
+      <rect x="32" y="81" width="47" height="16" rx="8" fill="var(--olive)" />
+      <path d="M171 76C210 113 220 25 263 52S309 103 354 73S418 49 456 73S527 80 572 47" stroke="var(--olive)" stroke-width="2" stroke-linecap="round" />
+      <path d="M343 47V19M359 39V11M375 44V24" stroke="var(--earworm-purple)" stroke-width="6" stroke-linecap="round" />
+      <path d="M496 24L509 41L530 37L518 54L526 73L507 65L491 78L494 57L476 46L496 43Z" fill="var(--yellow)" />
+    </>}
+    {kind === 'music-travel' && <><path d="M5 78C65 112 71 15 114 58S165 98 211 49S324 11 356 68S443 123 484 60S552 26 595 48" stroke="var(--ocean)" stroke-width="1.7" stroke-dasharray="5 6" /><circle cx="476" cy="58" r="32" fill="var(--yellow)" /><path d="M312 69L327 57L342 66L326 72Z" fill="var(--sky)" /></>}
+  </svg>
+</div>

@@ -1,0 +1,28 @@
+---
+import MiniLamp from './illustration/MiniLamp.astro';
+---
+<div class="listening-scene" data-listening data-playing="false" data-lamp-on="false" role="group" aria-label="Illustrated silent listening setup">
+  <svg class="listening-illustration" viewBox="0 0 480 275" role="img" aria-label="A record player, speaker, headphones, and abstract record sleeves">
+    <ellipse cx="240" cy="248" rx="190" ry="13" fill="#101018" opacity=".08" />
+    <path d="M45 200L265 142L437 205L220 265Z" fill="#bb957b" /><path d="M45 200V211L220 275V265ZM220 265L437 205V215L220 275Z" fill="#96745c" />
+    <path d="M77 141L117 128L135 146V207L95 220L77 202Z" fill="#24212c" /><ellipse cx="106" cy="170" rx="17" ry="25" fill="#101018" /><ellipse cx="106" cy="170" rx="9" ry="15" fill="#3c3347" /><circle cx="106" cy="142" r="4" fill="var(--earworm-magenta)" />
+    <path d="M183 54L239 75V145L183 122Z" fill="var(--earworm-purple)" /><path d="M171 64L226 86V154L171 132Z" fill="var(--earworm-magenta)" /><path d="M159 77L214 99V166L159 144Z" fill="#ece2d5" /><path d="M168 102Q185 90 199 119T207 142" fill="none" stroke="var(--earworm-purple)" stroke-width="4" />
+    <path d="M128 164L257 130L369 174L240 214Z" fill="#39313e" /><path d="M128 164V175L240 226V214ZM240 214L369 174V186L240 226Z" fill="#201b27" />
+    <g transform="translate(244 173) matrix(1 .35 -1 .35 0 0)"><g class="listening-disc" data-listening-disc><circle r="66" fill="#101018" /><circle r="55" fill="none" stroke="#3d3448" stroke-width="1" /><circle r="45" fill="none" stroke="#3d3448" /><circle r="32" fill="none" stroke="#3d3448" /><circle r="23" class="listening-label" /><path class="listening-label-art" d="M-13 5Q-6-18 4-8T15 4M-12 9L13 11" fill="none" stroke="#f7f3ea" stroke-width="2" /><circle r="3" fill="#101018" /></g></g>
+    <g class="listening-tonearm"><circle cx="328" cy="162" r="7" fill="#8f8797" /><path d="M328 162L308 202L291 203" fill="none" stroke="#d9d0e1" stroke-width="4" stroke-linecap="round" /><path d="M292 203L286 207" stroke="var(--earworm-magenta)" stroke-width="6" stroke-linecap="round" /></g>
+    <path d="M376 189C402 168 417 194 404 211L388 222" fill="none" stroke="#24212c" stroke-width="5" /><path d="M376 190L368 200M404 211L398 224" stroke="var(--earworm-purple)" stroke-width="10" stroke-linecap="round" />
+    <path d="M230 228C268 233 249 253 285 248S330 230 363 252" fill="none" stroke="#5020a0" stroke-width="1.5" />
+    <g class="listening-waves" fill="none" stroke="var(--earworm-magenta)" stroke-width="1.6" stroke-linecap="round"><path d="M41 110Q58 76 76 110" /><path d="M32 104Q58 55 85 104" /><circle cx="61" cy="118" r="3" /></g>
+    <g class="listening-music-marks" aria-hidden="true" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <g class="listening-music-mark" style="--mark-color:#fff8fc;--mark-delay:-1.2s"><path d="M277 78V63L285 60V74" /><ellipse cx="274" cy="79" rx="3" ry="2" /><ellipse cx="282" cy="75" rx="3" ry="2" /></g>
+      <g class="listening-music-mark" style="--mark-color:var(--earworm-magenta);--mark-delay:-2.5s"><path d="M324 103V87Q330 87 332 92" /><ellipse cx="321" cy="104" rx="3" ry="2" /></g>
+      <g class="listening-music-mark" style="--mark-color:var(--earworm-purple);--mark-delay:-.4s"><path d="M116 106V91L124 94V109" /><ellipse cx="113" cy="107" rx="3" ry="2" /><ellipse cx="121" cy="110" rx="3" ry="2" /></g>
+    </g>
+  </svg>
+  <div class="listening-light" aria-hidden="true"></div>
+  <MiniLamp scope="listening" label="Listening desk lamp" color="var(--earworm-magenta)" />
+  <div class="listening-controls">
+    <button disabled type="button" class="listening-switch" data-listening-control="rotation" aria-label="Record player rotation" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="listening-start-icon" d="M9 5L19 12L9 19Z" /><path class="listening-stop-icon" d="M7 6H10V18H7ZM14 6H17V18H14Z" /></svg></button>
+
+  </div>
+</div>

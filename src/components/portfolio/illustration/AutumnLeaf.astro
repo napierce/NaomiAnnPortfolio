@@ -1,0 +1,18 @@
+---
+interface Props { kind?: 'lobed' | 'pointed' | 'curled'; }
+const { kind = 'lobed' } = Astro.props;
+---
+<svg class="autumn-leaf-glyph" viewBox="0 0 64 80" width="64" height="80" fill="none" stroke="#514b37" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  {kind === 'lobed' && <>
+    <path d="M31 61C22 57 7 53 9 45C10 39 19 40 23 41C13 31 15 21 21 21C27 21 31 30 34 33C33 20 40 10 46 13C52 16 48 30 46 37C53 32 61 33 58 41C55 49 42 57 34 62" fill="currentColor" />
+    <path d="M30 50C35 59 36 67 26 76" />
+  </>}
+  {kind === 'pointed' && <>
+    <path d="M30 62C21 56 9 53 7 43L22 45C15 36 12 23 17 19L30 33C27 19 33 9 40 6L43 29L54 23C57 38 49 54 35 62" fill="currentColor" />
+    <path d="M31 49Q39 64 29 76" />
+  </>}
+  {kind === 'curled' && <>
+    <path d="M12 60C18 52 14 42 7 37C17 29 26 35 29 41C24 29 30 18 36 19C43 20 39 32 40 36C44 29 53 24 57 28C63 35 50 48 43 53C33 59 23 58 12 60Z" fill="currentColor" />
+    <path d="M18 58Q38 58 48 70" />
+  </>}
+</svg>

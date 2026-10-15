@@ -1,0 +1,37 @@
+---
+import { projects } from '../../data/portfolio';
+import TravelScene from './TravelScene.astro';
+import WorldTransition from './WorldTransition.astro';
+import EarwormFeature from './EarwormFeature.astro';
+import SectionHeading from './SectionHeading.astro';
+import InteractiveShape from './InteractiveShape.astro';
+const { trip } = projects;
+---
+<section id="work" class="work-section section" data-chapter="work" aria-labelledby="work-heading">
+  <span id="projects" class="anchor-alias" aria-hidden="true"></span>
+  <div class="projects-opening" data-header-theme="earworm">
+  <div class="projects-header container">
+  <SectionHeading number="03" label="Projects" />
+  <div class="section-title-row projects-heading"><h2 id="work-heading">Projects<span aria-hidden="true">.</span></h2><div class="projects-heading-art"><WorldTransition kind="tech-music" /></div></div>
+  </div>
+  <EarwormFeature />
+  </div>
+  <div class="projects-secondary container">
+  <article class="project-trip" data-chapter="trip" data-reveal aria-labelledby="trip-title">
+    <WorldTransition kind="music-travel" />
+    <div class="project-lead trip-lead">
+      <div class="project-lead-copy"><div class="project-story"><div><p class="eyebrow">{trip.category}</p><h3 id="trip-title">{trip.name}</h3><p class="project-hook">{trip.headline}</p></div><div><p>{trip.description}</p><p class="project-contribution"><strong>My contribution · {trip.role}</strong><br />{trip.contribution}</p><p class="project-team">{trip.team}</p><ul class="tags" aria-label="Trip Tailor technologies">{trip.tags.map(tag => <li>{tag}</li>)}</ul><details class="project-details"><summary>Interface screens <span aria-hidden="true">+</span></summary><div class="trip-gallery">{trip.images.slice(1).map(img => <figure><a href={img.src} target="_blank" rel="noopener noreferrer"><img src={img.src} alt={img.alt} loading="lazy" /></a><figcaption>{img.label}</figcaption></figure>)}</div></details></div></div></div>
+      <div class="project-lead-art"><TravelScene /></div>
+    </div>
+    <div class="trip-stage" data-interaction data-project-stage>
+      <div class="stage-topline"><span>02 / TRIP TAILOR</span><span>Itinerary planning <span aria-hidden="true">↗</span></span></div>
+      <div class="trip-browser" data-project-depth="8"><div class="browser-bar" aria-hidden="true"><span></span><span></span><span></span><div>Trip Tailor</div></div><img src={trip.images[0].src} alt={trip.images[0].alt} width="1084" height="926" loading="lazy" /></div>
+      <InteractiveShape kind="route" class="trip-route" color="var(--ink)" size="350px" rotation={-15} scroll={55} intensity={0} depth={0} />
+      <InteractiveShape kind="ribbon" class="trip-ribbon" scroll={-65} scrollTurn={25} color="var(--terracotta)" size="265px" behavior="tilt" depth={12} rotation={16} intensity={3} />
+      <InteractiveShape kind="spark" class="trip-spark" behavior="repel" depth={18} color="var(--ink)" size="90px" rotation={8} intensity={4} />
+    </div>
+
+  </article>
+  <aside class="avalon-note"><span class="note-mark" aria-hidden="true">↗</span><div><h3>UI/UX &amp; design systems at Avalon</h3><p>My current work brings UI/UX and a unified design system to complex engineering tools. Read about it in <a href="#experience">experience</a>. Product media is reserved for approved work.</p></div><span class="media-note">Product media<br />reserved for approved work</span></aside>
+  </div>
+</section>

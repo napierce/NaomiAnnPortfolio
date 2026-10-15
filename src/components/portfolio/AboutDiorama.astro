@@ -1,0 +1,111 @@
+---
+// Code-native illustration: decorative room, with optional keyboard/touch controls.
+import CozyDog from './illustration/CozyDog.astro';
+---
+<figure class="about-diorama" data-diorama data-lamp-on="true" data-screen-view="code" data-oven-on="false" data-painted="false">
+  <svg class="diorama-scene" viewBox="0 0 480 370" role="img" aria-labelledby="diorama-title diorama-description">
+    <title id="diorama-title">Naomi’s cozy studio, with Cooper and Enzo</title>
+    <desc id="diorama-description">A warm wooden room with a coding desk, baking kitchen, watercolor table, plants, and a Harbour Breton-inspired fishing harbour through the window. Cooper, a cream curly-coated dog, rests on a sage cushion. Enzo, a dark wavy-coated dog in a blue bandana, sits beside the desk.</desc>
+    <defs>
+      <pattern id="room-floor-lines" width="30" height="30" patternUnits="userSpaceOnUse" patternTransform="rotate(-26)"><path d="M0 0V30" stroke="#cfc0a8" stroke-width="1" /></pattern>
+      <clipPath id="room-coast-clip"><path d="M78 114L198 54V127L78 187Z" /></clipPath>
+      <linearGradient id="room-wood" x1=".1" y1="0" x2=".7" y2="1"><stop stop-color="#e4b47b" /><stop offset=".55" stop-color="#cf985f" /><stop offset="1" stop-color="#bd8355" /></linearGradient>
+      <linearGradient id="room-left-wall"><stop stop-color="#edcfaa" /><stop offset="1" stop-color="#f4e1c7" /></linearGradient>
+      <linearGradient id="room-right-wall"><stop stop-color="#dfba96" /><stop offset="1" stop-color="#eacdaf" /></linearGradient>
+      <pattern id="room-towel-checks" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#f4e8cf" /><path d="M0 0H5V5H0ZM5 5H10V10H5Z" fill="#c9795f" /></pattern>
+    </defs>
+    <ellipse cx="241" cy="334" rx="203" ry="15" fill="#69472f" opacity=".09" />
+    <path d="M15 222L240 110L465 222L240 335Z" fill="url(#room-wood)" />
+    <path d="M15 222L240 110L465 222L240 335Z" fill="url(#room-floor-lines)" opacity=".55" />
+    <path d="M15 222V232L240 345V335Z" fill="#a97049" />
+    <path d="M240 335L465 222V232L240 345Z" fill="#bc8558" />
+    <path d="M55 202V114L240 22V110Z" fill="url(#room-left-wall)" />
+    <path d="M240 22L425 114V202L240 110Z" fill="url(#room-right-wall)" />
+    <path d="M52 112L240 18L428 112L425 117L240 26L58 117Z" fill="#eac59d" />
+    <path d="M55 202L240 110L425 202M240 22V110" fill="none" stroke="#b9b8a3" stroke-width="1" />
+    <!-- A cool Atlantic harbour contrasts with the warm interior. -->
+    <path d="M76 112L200 50V129L76 191Z" fill="#bacad0" stroke="#ae794f" stroke-width="6" />
+    <g clip-path="url(#room-coast-clip)">
+      <path d="M70 50H205V195H70Z" fill="#dcd3b8" />
+      <path d="M72 141L88 117L101 121L118 99L133 111L153 83L170 91L184 74L205 93V166Z" fill="#8a824b" />
+      <path d="M72 152L92 135L106 138L124 125L142 136L161 121L179 132L205 110V193H72Z" fill="#628691" />
+      <path d="M72 143L88 132L102 136L116 124L136 129L153 114L171 121L191 108L205 116" fill="none" stroke="#304c3b" stroke-width="2" />
+      <path d="M103 130V123L109 120L115 124V132Z" fill="#c9795f" /><path d="M102 123L109 117L116 123" fill="#304c3b" />
+      <path d="M135 119V111L140 108L147 111V122Z" fill="#eee8dc" /><path d="M134 111L140 105L148 111" fill="#304c3b" />
+      <path d="M165 118V109L171 107L177 110V120Z" fill="#e0bd65" /><path d="M164 109L171 103L178 110" fill="#304c3b" />
+      <path d="M79 160L100 149L111 153L90 164Z" fill="#8b7865" /><path d="M85 161V174M103 155V169" stroke="#726651" stroke-width="2" />
+      <path d="M94 171L112 164M145 150L165 141M127 178L151 167M168 158L187 149" fill="none" stroke="#b9d0d4" stroke-width="1" />
+      <g class="room-harbour-boat" data-ambient><path d="M117 156L137 148L133 156L124 160Z" fill="#eee8dc" /><path d="M123 153V147L128 145L132 148V151" fill="#e0bd65" /><path d="M126 145V137" stroke="#304c3b" stroke-width="1" /></g>
+    </g>
+    <path d="M137 82V158M78 151L199 91" stroke="#d8ae7b" stroke-width="3" />
+    <path d="M73 108L201 44V52L73 116Z" fill="#b67b4e" /><path d="M73 116L201 52V56L73 120Z" fill="#d6a46d" />
+    <path d="M75 192L201 129L208 133L82 196Z" fill="#b98d68" />
+    <!-- Print, shelf, and plant are part of the illustration, not biography claims. -->
+    <path d="M338 93L392 120V163L338 136Z" fill="#f7f3ea" stroke="#b8ac91" stroke-width="3" />
+    <path d="M348 126L366 104L383 143Z" fill="#c9795f" /><ellipse cx="373" cy="124" rx="7" ry="10" transform="rotate(-28 373 124)" fill="#f4c84a" />
+    <path d="M184 92L222 73L230 77L192 96Z" fill="#b49a7b" />
+    <path d="M198 86V68L203 65V84M207 81V62L214 59V78" stroke="#7c8061" stroke-width="5" />
+    <!-- Books and a trailing plant soften the wall above the desk. -->
+    <path d="M262 64L324 95L338 88L276 57Z" fill="#b78055" /><path d="M262 64V69L324 100V95Z" fill="#96613e" />
+    <path d="M292 76V56L299 60V80M304 82V62L311 65V85M316 88V70L323 73V91" stroke="#a7755b" stroke-width="6" /><path d="M304 81V63" stroke="#d5b16e" stroke-width="5" />
+    <path d="M265 54L282 62L280 75L267 69Z" fill="#c9795f" />
+    <path d="M273 59Q259 47 263 39Q276 39 274 56M274 56Q279 37 288 46Q289 56 274 59M270 58Q252 58 255 49Q263 44 270 58Z" fill="#62734d" />
+    <path d="M267 65Q256 74 267 82T264 103M278 70Q287 78 277 87" stroke="#748252" stroke-width="2" fill="none" stroke-linecap="round" /><path d="M261 79Q249 70 257 69Q267 70 261 79M267 90Q279 81 278 89Q277 96 267 90M264 102Q253 96 257 93Q265 93 264 102Z" fill="#7f8e57" />
+    <path d="M264 234L340 196L375 214L297 254Z" fill="#b8785e" />
+    <path d="M274 234L339 202L363 214L297 247Z" fill="none" stroke="#8c5842" stroke-width="2" />
+    <path d="M287 231L336 207M294 237L348 210M302 239L353 214" stroke="#f7f3ea" stroke-width="3" />
+    <!-- Desk. -->
+    <path d="M231 148L347 205L347 247L339 251L339 209L231 157Z" fill="#9d7657" />
+    <path d="M285 122L390 174L347 196L241 144Z" fill="#d8aa74" />
+    <path d="M241 144V151L347 203V196ZM347 196L390 174V181L347 203Z" fill="#ac8564" />
+    <path d="M381 182V224L374 228V186Z" fill="#9d7657" />
+    <!-- Monitor: two abstract views, never actual product UI. -->
+    <path d="M290 104L342 130V170L290 144Z" fill="#25231f" stroke="#25231f" stroke-width="5" stroke-linejoin="round" />
+    <path d="M294 111L338 133V162L294 140Z" fill="#eae9d8" />
+    <g class="room-code-view" fill="none" stroke-width="2" stroke-linecap="round"><path d="M300 120L314 127M305 128L329 140M305 134L321 142M300 136L312 142" stroke="#7c8061" /><path d="M316 128L330 135" stroke="#c9795f" /></g>
+    <g class="room-ui-view"><path d="M299 118L332 135V140L299 123Z" fill="#7c8061" /><path d="M299 127L314 134V144L299 137Z" fill="#b8785e" /><path d="M318 136L332 143V153L318 146Z" fill="#f4c84a" /></g>
+    <path d="M315 158V169M306 171L315 166L327 172L318 177Z" stroke="#25231f" stroke-width="4" stroke-linejoin="round" />
+    <path d="M273 159L306 175L294 181L262 165Z" fill="#eee8dc" /><path d="M274 162L298 174M270 165L291 176" stroke="#aaa891" stroke-width="1" />
+    <path d="M271 145V155Q276 161 282 155V145" fill="#f7f3ea" /><ellipse cx="276" cy="145" rx="5.5" ry="2.3" fill="#7c8061" /><path d="M282 147Q290 146 286 153L282 154" fill="none" stroke="#f7f3ea" stroke-width="2" />
+    <path d="M286 130Q275 113 282 108Q291 105 296 117" fill="none" stroke="#304c3b" stroke-width="3" /><path d="M282 127L284 132M293 116L296 122" stroke="#304c3b" stroke-width="5" stroke-linecap="round" />
+    <!-- Desk lamp. -->
+    <ellipse cx="364" cy="179" rx="11" ry="5" fill="#565a43" />
+    <path d="M364 177V146L356 137" fill="none" stroke="#565a43" stroke-width="3" stroke-linecap="round" />
+    <path d="M344 125Q359 117 368 138L345 146Q339 136 344 125Z" fill="#f4c84a" />
+    <path class="room-lamp-glow" d="M345 143L318 185L389 207L367 136Z" fill="#fff1ad" opacity=".45" />
+    <path d="M344 144L367 136" stroke="#c7a236" stroke-width="2" />
+    <!-- Compact baking kitchen, using the same warm wooden construction. -->
+    <g class="room-kitchen">
+      <path d="M62 184L135 148L190 175L117 211Z" fill="#c2a381" /><path d="M62 184V227L117 254V211Z" fill="#bd9a78" /><path d="M117 211L190 175V218L117 254Z" fill="#a17b5f" />
+      <path d="M77 202L100 214V237L77 225Z" fill="url(#room-towel-checks)" /><path d="M76 201L101 214" stroke="#8d6747" stroke-width="2" stroke-linecap="round" />
+      <path d="M126 215L181 188V216L126 243Z" fill="#494c40" /><path class="room-oven-glow" d="M133 218L174 197V213L133 234Z" fill="#f4c84a" /><path d="M135 216L173 197" stroke="#e5d9bf" stroke-width="2" /><circle cx="132" cy="208" r="2" fill="#f7f3ea" /><circle cx="144" cy="202" r="2" fill="#f7f3ea" />
+      <path d="M78 182L99 171L120 181L99 192Z" fill="#666c58" /><ellipse cx="94" cy="181" rx="5" ry="3" fill="#d8ad6c" /><ellipse cx="106" cy="181" rx="5" ry="3" fill="#d8ad6c" /><path d="M92 180L93 181M105 180L107 181M95 183H96M103 182H104" stroke="#8d593c" stroke-width="1.3" stroke-linecap="round" />
+      <path d="M122 175Q122 190 137 188Q150 183 150 173" fill="#f7f3ea" /><ellipse cx="136" cy="174" rx="14" ry="5" fill="#e5d8bb" /><path d="M138 175L147 155M143 166Q137 151 147 155Q154 158 143 166Z" fill="none" stroke="#7c8061" stroke-width="1.5" />
+      <path d="M160 171L169 167L175 170L166 174Z" fill="#f7f3ea" /><path d="M164 169V161" stroke="#b98d68" stroke-width="1.5" />
+      <g class="room-baking-steam" data-ambient fill="none" stroke="#f7f3ea" stroke-width="1.4"><path d="M94 171Q89 162 94 156M105 172Q111 163 106 154" /></g>
+    </g>
+    <!-- Small watercolor table; its artwork is original abstract line work. -->
+    <g class="room-art-zone" transform="translate(-5 10)">
+      <path d="M174 247L239 215L294 242L228 275Z" fill="#c7a17a" /><path d="M174 247V252L228 280V275ZM228 275L294 242V247L228 280Z" fill="#ac8564" /><path d="M187 257V278M277 252V274" stroke="#9d7657" stroke-width="3" />
+      <path d="M199 243L232 226L267 244L233 261Z" fill="#f7f3ea" /><path d="M209 245Q225 229 246 245Q226 240 222 253Z" fill="#628691aa" /><path d="M216 242Q235 235 247 247" fill="none" stroke="#7c8061bb" stroke-width="3" /><ellipse cx="245" cy="240" rx="3.5" ry="2" fill="#e8b74b" />
+      <path class="room-paint-new" pathLength="1" d="M216 247Q228 249 242 245" fill="none" stroke="#c9795f" stroke-width="3" stroke-linecap="round" />
+      <ellipse cx="193" cy="246" rx="10" ry="5" fill="#eee8dc" /><circle cx="188" cy="246" r="2" fill="#b8785e" /><circle cx="194" cy="243" r="2" fill="#f4c84a" /><circle cx="198" cy="247" r="2" fill="#628691" />
+      <path d="M252 234L259 219M257 236L267 225" stroke="#7c8061" stroke-width="1.5" /><path d="M264 232V243Q270 248 275 242V231" fill="#bacad088" /><ellipse cx="269" cy="231" rx="5" ry="2.5" fill="#62869177" />
+      <path d="M282 239Q280 247 287 250Q294 246 292 238Z" fill="#f7f3ea99" stroke="#9c8d78" stroke-width=".8" /><path d="M283 244L291 242L291 247L287 249Z" fill="#b1757966" /><path d="M287 250V257M283 259L291 256" stroke="#9c8d78" stroke-width="1" />
+    </g>
+    <!-- Chair and floor plant. -->
+    <path d="M257 210V243M277 220V253M241 219V250" stroke="#675740" stroke-width="3" />
+    <path d="M240 215L259 205L282 216L263 227Z" fill="#7c8061" /><path d="M239 215V190Q247 176 258 188L280 199V216Z" fill="#929674" />
+    <path d="M389 229L407 220L405 239L393 245Z" fill="#c9795f" />
+    <path d="M398 231V200" stroke="#565a43" stroke-width="2" />
+    <path d="M398 216Q374 211 383 196Q397 193 398 216M398 207Q414 189 421 201Q421 213 398 218M398 206Q388 182 400 180Q413 183 398 206Z" fill="#7c8061" />
+    <CozyDog dog="cooper" x={132} y={218} scale={.64} />
+    <CozyDog dog="enzo" x={324} y={196} scale={.58} />
+  </svg>
+  <div class="diorama-controls" role="group" aria-label="Studio illustration controls" hidden>
+    <button class="diorama-control diorama-control--lamp" type="button" data-room-control="lamp" aria-pressed="true" aria-label="Desk lamp" title="Desk lamp"><span>Lamp</span></button>
+    <button class="diorama-control diorama-control--oven" type="button" data-room-control="oven" aria-pressed="false" aria-label="Oven light" title="Oven light"><span>Oven</span></button>
+    <button class="diorama-control diorama-control--screen" type="button" data-room-control="screen" aria-pressed="false" aria-label="Monitor interface view" title="Monitor view"><span>Monitor</span></button>
+    <button class="diorama-control diorama-control--paint" type="button" data-room-control="paint" aria-pressed="false" aria-label="Watercolor stroke" title="Watercolor stroke"><span>Paint</span></button>
+  </div>
+</figure>

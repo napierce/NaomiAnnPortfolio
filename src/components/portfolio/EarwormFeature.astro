@@ -1,0 +1,50 @@
+---
+import { projects } from '../../data/portfolio';
+import ListeningScene from './ListeningScene.astro';
+import EarwormExplorer from './EarwormExplorer.astro';
+import InteractiveShape from './InteractiveShape.astro';
+const { earworm } = projects;
+// Current screenshots are detected at dev/build time; older screens stay in the archive.
+const available = new Set(Object.keys(import.meta.glob('/public/earworm/*.{png,jpg,jpeg,webp}')).map(path => path.replace('/public', '')));
+const currentScreens = earworm.currentScreens.filter(screen => available.has(screen.src));
+const hasCurrentScreens = currentScreens.length > 0;
+const screens = hasCurrentScreens ? currentScreens : earworm.images.slice(0, 2).map(image => ({ ...image, detail: 'An earlier version of the Earworm interface.' }));
+const sideScreens = screens.length > 2 ? [screens[1], screens[0], screens[3] ?? screens[2]] : screens;
+---
+<article id="earworm" class="earworm-feature" data-chapter="earworm" aria-labelledby="earworm-title">
+  <div class="earworm-explorer-glow" aria-hidden="true"></div>
+  <div class="earworm-explorer-texture" aria-hidden="true"></div>
+  <svg class="earworm-explorer-art" viewBox="0 0 900 700" fill="none" aria-hidden="true" focusable="false">
+    <path d="M650-60C540 60 885 48 789 201S475 336 620 496S1044 448 901 740" stroke="var(--earworm-magenta)" stroke-width="1.5" opacity=".25" />
+    <path d="M861 86L822 226L951 287L809 314L794 455L715 337L580 384L657 263L566 157L703 189L757 61L773 204Z" stroke="var(--earworm-purple)" stroke-width="2" opacity=".6" />
+    <path d="M-41 574C78 452 39 720 173 619S210 491 331 576" stroke="var(--earworm-magenta)" stroke-width="2" opacity=".2" />
+  </svg>
+  <div class="earworm-inner container">
+  <div class="project-lead earworm-lead" data-reveal>
+    <div class="project-lead-copy">
+      <p class="eyebrow">01 / {earworm.category}</p>
+      <div class="earworm-name"><img src="/Earworm.jpg" alt="" width="1052" height="1026" loading="lazy" /><h3 id="earworm-title">Earworm<span aria-hidden="true">↗</span></h3></div>
+      <p class="earworm-positioning">Music reviews<br /><em>&amp; discovery.</em></p>
+      <div class="earworm-overview"><span class="earworm-release"><span class="status-dot"></span>{earworm.release}</span><p>{earworm.description}</p><p class="earworm-release-note">{earworm.releaseNote}</p></div>
+      <div class="earworm-contribution"><p class="eyebrow">My contribution</p><h4>{earworm.role}</h4><p>{earworm.contribution}</p><ul class="tags" aria-label="Earworm technologies">{earworm.tags.map(tag => <li>{tag}</li>)}</ul></div>
+    </div>
+    <div class="project-lead-art"><ListeningScene /></div>
+  </div>
+  <dl class="earworm-project-facts earworm-project-facts--intro"><div><dt>Collaboration</dt><dd>{earworm.team}</dd></div><div><dt>Mobile</dt><dd>iOS &amp; Android · Launching soon</dd></div><div><dt>Next</dt><dd>Website · Upcoming</dd></div></dl>
+  <div class="earworm-showcase" data-interaction data-project-stage>
+    <div class="earworm-showcase-top"><span>{hasCurrentScreens ? 'Inside the app' : 'Earlier interface preview'}</span><span>Flutter / Firebase</span></div>
+    <div class="earworm-record" data-ambient aria-hidden="true"><span></span></div>
+    <div class:list={['earworm-devices', { 'earworm-devices--pair': sideScreens.length === 2, 'earworm-devices--single': sideScreens.length === 1 }]}>
+      {sideScreens.map((screen, i) => <figure class:list={['earworm-device', `earworm-device-${i}`]} data-project-depth={i === 1 ? 5 : i === 0 ? -8 : 10}><img src={screen.src} srcset={hasCurrentScreens ? `${screen.src.replace(".webp", "-720.webp")} 720w, ${screen.src} 1260w` : undefined} sizes="(max-width: 600px) 30vw, (max-width: 850px) 29vw, 245px" alt={screen.alt} width={hasCurrentScreens ? 1260 : 702} height={hasCurrentScreens ? 2736 : 1538} loading="lazy" /><figcaption>{screen.label}</figcaption></figure>)}
+    </div>
+    <InteractiveShape kind="spark" class="earworm-feature-spark" color="var(--yellow)" size="160px" behavior="repel" depth={14} rotation={-12} intensity={4} />
+    <InteractiveShape kind="loop" class="earworm-feature-loop" color="var(--pink)" size="240px" behavior="tilt" depth={-6} rotation={-25} intensity={0} />
+    <div class="earworm-rhythm" aria-hidden="true">{Array.from({length: 9}, (_, i) => <span style={`--beat:${i};--beat-scale:${.65 + i % 3 * .3};--bar-height:${20 + (i * 13 % 34)}px`}></span>)}</div>
+    <div class="earworm-showcase-bottom"><span>Music · Community · Discovery</span><span>{hasCurrentScreens ? 'Current development build' : 'Interface archive'}</span></div>
+  </div>
+
+  {hasCurrentScreens && <EarwormExplorer screens={screens} />}
+
+  <details class="earworm-archive"><summary>Earlier interface screens <span aria-hidden="true">+</span></summary><div class="earworm-archive-grid">{earworm.images.map(screen => <figure><a href={screen.src} target="_blank" rel="noopener noreferrer"><img src={screen.src} alt={`Earlier build: ${screen.alt}`} width="702" height="1538" loading="lazy" /></a><figcaption>{screen.label} · Earlier build</figcaption></figure>)}</div></details>
+  </div>
+</article>

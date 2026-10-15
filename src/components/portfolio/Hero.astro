@@ -1,0 +1,23 @@
+---
+import InteractiveShape from './InteractiveShape.astro';
+---
+<section class="hero container" data-chapter="hero" aria-labelledby="hero-heading">
+  <div class="hero-copy">
+    <p class="eyebrow"><span class="status-dot"></span> Software engineering &amp; UI/UX</p>
+    <p class="hello">Hi, I’m Naomi.</p>
+    <h1 id="hero-heading">I design &amp; build<br />software that<br /><em>feels good</em> to use.</h1>
+    <p class="hero-description">Software Developer at <strong>Avalon Holographics</strong> focused on frontend development, UI/UX, and design systems.</p>
+    <div class="hero-actions"><a class="button button-dark" href="#work">View projects <span aria-hidden="true">↘</span></a><a class="text-link" href="#contact">Get in touch <span aria-hidden="true">↗</span></a></div>
+  </div>
+  <div class="hero-playground" data-interaction>
+    <InteractiveShape kind="flower" class="hero-flower" scroll={65} scrollTurn={35} draggable behavior="orbit" depth={20} rotation={-8} intensity={9} />
+    <InteractiveShape kind="organic" class="hero-organic" scroll={-95} scrollTurn={-18} color="var(--pink)" draggable behavior="drift" depth={-14} rotation={14} delay={-3} intensity={6} />
+    <InteractiveShape kind="arch" class="hero-arch" scroll={40} scrollTurn={20} color="var(--olive)" draggable behavior="tilt" depth={9} rotation={-22} delay={-5} intensity={5} />
+    <InteractiveShape kind="spark" class="hero-spark" color="var(--ink)" behavior="repel" depth={22} rotation={12} intensity={3} />
+    <InteractiveShape kind="loop" class="hero-loop" color="var(--terracotta)" behavior="drift" depth={-6} rotation={-18} intensity={0} />
+    <InteractiveShape kind="pill" class="hero-capsule" color="var(--yellow)" draggable behavior="tilt" size="130px" rotation={28} depth={5} scroll={-30} intensity={3} />
+    <InteractiveShape kind="cluster" class="hero-cluster" color="var(--terracotta)" size="90px" depth={-5} behavior="repel" scroll={30} intensity={0} />
+    <span class="figure-index" aria-hidden="true">01—05</span>
+  </div>
+  <div class="hero-footnote"><span>Software engineering · Frontend · Design systems</span><a href="#about">About me <span aria-hidden="true">↓</span></a></div>
+</section>

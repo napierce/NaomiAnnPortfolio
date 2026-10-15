@@ -1,0 +1,114 @@
+.about-intro h2 { font-size: clamp(45px, 5.5vw, 76px); }
+.about-story { padding-top: 0; }
+.about-story > p { font-size: 15px; line-height: 1.7; margin-bottom: 18px; }
+.about-diorama { position: relative; width: 100%; max-width: 530px; margin-top: 8px; isolation: isolate; }
+.diorama-scene { width: 100%; overflow: visible; }
+.diorama-controls { position: absolute; inset: 0 0 22px; pointer-events: none; }
+.diorama-controls[hidden] { display: none; }
+.diorama-control { appearance: none; position: absolute; border: 1px solid transparent; border-radius: 14px; padding: 0; width: 13%; min-width: 44px; height: 18%; min-height: 44px; background: transparent; cursor: pointer; pointer-events: auto; transition: border-color 160ms, background-color 160ms; }
+.diorama-control > span { display: none; }
+.diorama-control:hover { background: #f7f3ea19; border-color: #25231f66; }
+.diorama-control:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; background: #f7f3ea26; }
+.diorama-control--lamp { left: 72%; top: 36%; }
+.diorama-control--screen { left: 57%; top: 32%; }
+.room-lamp-glow { opacity: 0; transition: opacity 250ms; pointer-events: none; }
+[data-lamp-on='true'] .room-lamp-glow { opacity: .55; }
+.room-ui-view { display: none; }
+[data-screen-view='interface'] .room-ui-view { display: block; }
+[data-screen-view='interface'] .room-code-view { display: none; }
+/* Visibility pause comes from the existing ambient observer on data-ambient. */
+@media(max-width: 850px) {
+  .about-grid { grid-template-columns: .85fr 1.15fr; gap: 35px; }
+  .about-story > p { font-size: 14px; }
+}
+@media(max-width: 600px) {
+  .about-grid { grid-template-columns: 1fr; gap: 30px; }
+  .about-intro h2 { font-size: 48px; }
+  .about-portrait { margin-top: 25px; }
+  .about-story > p { font-size: 14px; }
+  .about-diorama { margin-top: 4px; }
+  .diorama-controls { position: static; display: flex; justify-content: center; gap: 8px; margin-top: 5px; }
+  .diorama-control { position: static; width: auto; height: auto; min-height: 44px; min-width: 65px; padding: 8px 12px; border-color: var(--line); border-radius: 25px; font-size: 11px; background: #f7f3ea60; }
+  .diorama-control > span { display: inline; }
+  .diorama-control[aria-pressed='true'] { background: var(--yellow); border-color: #b1a270; }
+}
+@media(prefers-reduced-motion: reduce) {
+  .room-lamp-glow, .diorama-control { transition: none; }
+}
+
+/* Portrait and biography form one column; the room has its own larger stage. */
+.about-section { padding-block: 110px 100px; }
+.about-intro .about-title { font-size: clamp(48px, 6.5vw, 88px); font-weight: 600; line-height: 1.02; margin-bottom: 38px; letter-spacing: -.065em; }
+.about-title em { color: var(--terracotta); }
+.about-grid { grid-template-columns: .82fr 1.4fr; gap: clamp(32px, 4vw, 60px); align-items: center; }
+.about-intro { min-width: 0; }
+.about-portrait { margin-top: 0; padding-left: 12px; gap: 24px; min-height: 214px; }
+.about-portrait img { width: 180px; height: 214px; flex-shrink: 0; }
+.portrait-leaf { width: 210px; left: -10px; top: -4px; opacity: .3; }
+.portrait-checker { position: absolute; width: 85px; left: -18px; bottom: -10px; z-index: 2; }
+.portrait-caption { margin-top: 0; font-size: 12px; }
+.portrait-caption span { font-size: 11px; }
+.about-story { margin-top: 32px; padding-top: 0; max-width: 460px; }
+.about-story > p:last-child { margin-bottom: 0; }
+.about-studio { position: relative; isolation: isolate; min-width: 0; width: calc(100% + 65px); margin-left: -25px; align-self: start; margin-top: -12px; }
+.about-studio .about-diorama { max-width: none; margin-top: 0; }
+.about-studio-ground { position: absolute; width: 110%; height: 110%; left: -5%; top: -5%; pointer-events: none; z-index: -1; }
+.about-studio .about-flower { width: 115px; right: 0; top: -18px; z-index: -1; }
+.about-section > .about-thread { width: 185px; bottom: -25px; right: 32%; left: auto; z-index: 0; opacity: .6; }
+@media(min-width: 901px) and (max-width: 1150px) {
+  .about-portrait { gap: 20px; padding-left: 6px; }
+  .about-portrait img { width: 145px; height: 180px; }
+  .portrait-leaf { width: 180px; }
+  .portrait-caption { font-size: 11px; }
+  .portrait-caption span { font-size: 10px; }
+}
+@media(max-width: 900px) {
+  .about-section { padding-block: 90px 80px; }
+  .about-grid { grid-template-columns: 1fr; gap: 32px; }
+  .about-intro { display: grid; grid-template-columns: .85fr 1.15fr; grid-template-areas: "title title" "portrait story" "education education"; gap: 0 35px; align-items: center; }
+  .about-intro .about-title { grid-area: title; }
+  .about-portrait { grid-area: portrait; }
+  .about-story { grid-area: story; }
+  .about-intro .education { grid-area: education; margin-top: 24px; }
+  .about-portrait { display: block; min-height: 0; }
+  .about-portrait img { width: 160px; height: 190px; }
+  .portrait-caption { display: block; margin-top: 22px; }
+  .portrait-checker { left: -12px; bottom: auto; top: 138px; width: 70px; }
+  .about-story { margin-top: 0; max-width: none; }
+  .about-studio { width: min(100%, 740px); justify-self: center; margin-left: 0; margin-top: 0; }
+  .about-studio .about-flower { width: 100px; right: 20px; }
+}
+@media(max-width: 600px) {
+  .about-section { padding-block: 70px 75px; }
+  .about-intro .about-title { margin-bottom: 32px; }
+  .about-intro { display: block; }
+  .about-portrait { display: flex; align-items: center; gap: 22px; padding-left: 8px; }
+  .about-portrait img { width: 42%; max-width: 160px; height: auto; aspect-ratio: 180 / 214; }
+  .portrait-leaf { width: 55%; left: -10px; top: -8px; }
+  .portrait-caption { flex: 1; min-width: 0; margin: 0; max-width: 160px; font-size: 12px; }
+  .portrait-caption span { font-size: 11px; }
+  .portrait-checker { width: 58px; bottom: -10px; top: auto; left: -10px; }
+  .about-story { margin-top: 30px; }
+  .about-studio .about-flower { width: 72px; top: -5px; right: 10px; }
+  .about-section > .about-thread { width: 125px; right: 18%; bottom: -20px; }
+}
+
+/* A small illustrated education note continues the biography, within its column. */
+.about-section .education { display: flex; align-items: flex-start; grid-column: 1 / -1; margin: 28px 0 0; padding: 0; border: 0; border-radius: 0; background: transparent; gap: 16px; }
+.education-mark { width: 42px; height: auto; flex-shrink: 0; margin-top: 2px; }
+.about-section .education-copy { min-width: 0; flex: 1; }
+.about-section .education .eyebrow { font-size: 9px; letter-spacing: .07em; color: var(--forest); }
+.education .eyebrow > span { color: #779078; margin-inline: 6px; }
+.about-section .education h3 { font-size: 19px; line-height: 1.3; margin-block: 9px; font-weight: 500; }
+.about-section .education p:not(.eyebrow) { font-size: 13px; line-height: 1.7; }
+.about-section .education details { margin-top: 3px; }
+.about-section .education summary { min-height: 44px; font-size: 12px; gap: 12px; }
+.about-section .education details p { padding-top: 2px; }
+@media(min-width: 601px) and (max-width: 900px) {
+  .about-section .education { margin-top: 24px; max-width: 480px; }
+}
+@media(max-width: 600px) {
+  .about-section .education { margin-top: 26px; gap: 14px; }
+  .education-mark { width: 35px; }
+  .about-section .education h3 { font-size: 18px; }
+}

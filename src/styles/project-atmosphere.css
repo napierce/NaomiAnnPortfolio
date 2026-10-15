@@ -1,0 +1,21 @@
+/* The navigation adopts Earworm’s dark surface while that section is beneath it. */
+.experience-section { padding-bottom: clamp(64px, 6vw, 96px); }
+.site-header { transition: background-color 240ms, color 240ms, border-color 240ms; }
+.site-header[data-surface='earworm'] { --ink: #f5eef8; --line: #ffffff30; --sand: #ffffff12; color: var(--ink); background: var(--earworm-dark); border-color: var(--line); }
+.site-header[data-surface='earworm'] .wordmark-dot { color: #ef73c3; }
+.header-profile-links { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.header-icon-link { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; transition: background-color 180ms, border-color 180ms, transform 180ms; }
+.header-icon-link svg { width: 19px; height: 19px; }
+.header-icon-link:hover { background: #efa7b526; border-color: currentColor; transform: translateY(-2px); }
+.site-header[data-surface='earworm'] .header-icon-link:hover { background: #ffffff12; }
+@media (max-width: 600px) {
+  .header-profile-links { gap: 4px; }
+}
+@media (max-width: 360px) {
+  .brand .wordmark { font-size: 24px; }
+  .brand .wordmark-dot { font-size: 26px; min-width: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header, .header-icon-link { transition: none; }
+  .header-icon-link:hover { transform: none; }
+}

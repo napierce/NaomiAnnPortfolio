@@ -1,0 +1,36 @@
+---
+interface Props { kind: 'system' | 'insight' | 'ux' | 'engineering'; }
+const { kind } = Astro.props;
+---
+<svg class={`focus-illustration focus-illustration--${kind}`} viewBox="0 0 100 100" fill="none" aria-hidden="true" focusable="false">
+  {kind === 'system' && <>
+    <rect class="focus-system-top" x="34" y="13" width="58" height="22" rx="11" fill="#f4c84a" opacity=".65" />
+    <rect class="focus-system-left" x="7" y="40" width="52" height="22" rx="7" fill="#c9795f" />
+    <rect x="64" y="37" width="28" height="28" rx="6" fill="#7c8061" />
+    <rect x="7" y="68" width="52" height="21" rx="10" fill="#7c8061" opacity=".8" />
+    <rect class="focus-system-bottom" x="64" y="70" width="28" height="19" rx="7" fill="#f4c84a" opacity=".5" />
+  </>}
+  {kind === 'insight' && <>
+    <circle class="focus-insight-back" cx="35" cy="43" r="27" fill="#f4c84a" opacity=".9" />
+    <circle class="focus-insight-front" cx="65" cy="65" r="27" fill="#c9795f" />
+    <path d="M59 31A27 27 0 0 1 39 69A27 27 0 0 1 59 31Z" fill="#f7f3ea" opacity=".4" />
+    <g class="focus-insight-rays" stroke="#c9795f" stroke-width="4" stroke-linecap="round"><path d="M70 19L72 5M81 24L91 14" /></g>
+  </>}
+  {kind === 'ux' && <>
+    <rect x="15" y="15" width="69" height="66" rx="6" stroke="#656d4d" stroke-width="2.5" />
+    <path d="M15 33H84" stroke="#656d4d" stroke-width="1.5" opacity=".4" />
+    <circle cx="19" cy="19" r="7" fill="#c9795f" />
+    <path d="M30 47L36 42L33 36M28 57L34 51M39 50L43 46" stroke="#c9795f" stroke-width="2.5" stroke-linecap="round" />
+    <circle cx="24" cy="72" r="3" fill="#f4c84a" />
+    <path class="focus-ux-cursor" d="M52 46L91 69L73 73L85 91L76 97L63 78L53 91Z" fill="#454a37" stroke="#f7f3ea" stroke-width="2.5" stroke-linejoin="round" />
+  </>}
+  {kind === 'engineering' && <>
+    <g class="focus-engineering-cube" stroke="#f7f3ea" stroke-width="2" stroke-linejoin="round">
+      <path d="M9 30L50 8L91 30L50 52Z" fill="#c9795f" />
+      <path d="M9 30L50 52V96L9 74Z" fill="#7c8061" />
+      <path d="M50 52L91 30V74L50 96Z" fill="#f4c84a" opacity=".85" />
+      <path d="M72 42V84" opacity=".65" />
+    </g>
+    <path d="M20 50L28 46M20 58L36 50" stroke="#f7f3ea" stroke-width="1.3" opacity=".3" />
+  </>}
+</svg>

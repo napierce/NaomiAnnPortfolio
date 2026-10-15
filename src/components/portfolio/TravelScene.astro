@@ -1,0 +1,22 @@
+<div class="travel-scene" data-travel data-map-open="false" data-postcard-back="false" role="group" aria-label="Interactive illustrated travel planner">
+  <svg class="travel-landscape" viewBox="0 0 600 300" role="img" aria-label="A travel sketchbook with mountains, a coast, an itinerary, and a flight route">
+    <path d="M-15 173Q72 137 133 171T287 173T432 137T617 163L605 247Q448 222 332 258T67 240Z" fill="#c5dfe4" />
+    <path d="M3 202Q83 180 139 207T274 215" fill="none" stroke="#8db2bf" stroke-width="2" /><path d="M360 227Q442 199 524 218" fill="none" stroke="#8db2bf" stroke-width="1.5" />
+    <circle cx="147" cy="61" r="34" fill="var(--yellow)" />
+    <path d="M19 154L76 64L99 101L130 82L195 170Z" fill="#7495a0" /><path d="M76 64L60 110L81 98L98 113Z" fill="#e7f0ed" />
+    <path d="M106 163L183 78L256 171Z" fill="#a3bcc4" /><path d="M183 78L161 110L187 101L202 112Z" fill="#f7f3ea" />
+    <path d="M23 164Q77 134 121 161T203 181" fill="none" stroke="#527b8c" stroke-width="1.4" />
+    <path d="M302 61Q311 40 328 49Q343 21 360 47Q385 42 386 59Z" fill="#f7f3ea" /><path d="M451 86Q459 66 474 75Q486 58 500 77Q523 77 522 91Z" fill="#f7f3ea" />
+    <path class="travel-route-line" pathLength="1" d="M72 192C180 8 386 252 536 68" fill="none" stroke="var(--ocean)" stroke-width="2" stroke-linecap="round" />
+    <g data-travel-plane transform="translate(72 192) rotate(-60)"><path d="M-12-5L-2-3L7-17L11-16L7-2L18 1L18 5L6 6L2 17L-2 16L-1 5L-13 2Z" fill="#f7f3ea" stroke="#527b8c" stroke-width="1" /></g>
+    <g class="travel-arrival"><path d="M535 57C515 57 517 78 535 92C552 78 554 57 535 57Z" fill="var(--terracotta)" /><circle cx="535" cy="69" r="5" fill="#f7f3ea" /></g>
+    <path d="M58 215L51 235L65 235ZM76 217L68 240L83 240Z" fill="#7c8061" /><path d="M57 232V245M76 236V247" stroke="#6b7050" stroke-width="2" />
+    <path d="M428 222L471 205L507 220L465 238Z" fill="#c9795f" /><ellipse cx="465" cy="221" rx="15" ry="7" fill="#f7f3ea" /><path d="M451 229V249M494 225V245" stroke="#ad7961" stroke-width="3" />
+    <path d="M481 208V219M477 222H485M476 201Q481 211 487 201Z" stroke="#725b4d" stroke-width="1.3" fill="#f7f3ea" />
+  </svg>
+  <button disabled type="button" class="travel-map-toggle" data-travel-control="map" aria-label="Unfolded travel map" aria-pressed="false">
+    <svg viewBox="0 0 210 150" aria-hidden="true" focusable="false"><path d="M10 25L72 7L137 26L199 8V119L137 140L72 121L10 141Z" fill="#eef0dc" stroke="#9eb4ad" stroke-width="1.5" /><g class="travel-map-left"><path d="M10 25L72 7V121L10 141Z" fill="#dce8da" /><path d="M19 100L38 57L56 89L66 67" fill="none" stroke="#7c8061" stroke-width="2" /></g><path d="M72 7L137 26V140L72 121Z" fill="#f7f3ea" /><g class="travel-map-right"><path d="M137 26L199 8V119L137 140Z" fill="#c5dfe4" /><path d="M148 54Q160 77 189 64M144 108Q171 78 193 95" fill="none" stroke="#8db2bf" stroke-width="2" /></g><path d="M38 108C53 60 87 112 112 61S154 75 172 45" fill="none" stroke="#527b8c" stroke-width="2" stroke-dasharray="4 4" /><circle cx="112" cy="61" r="5" fill="#c9795f" /></svg>
+  </button>
+  <div class="travel-itinerary" aria-hidden="true"><span></span><i></i><i></i><i></i><div><b></b><b></b><b></b></div></div>
+  <button disabled type="button" class="travel-postcard" data-travel-control="postcard" aria-label="Postcard reverse" aria-pressed="false"><span class="travel-postcard-front" aria-hidden="true"><svg viewBox="0 0 100 70"><path d="M0 0H100V70H0Z" fill="#bcd6df" /><circle cx="70" cy="22" r="12" fill="#f4c84a" /><path d="M0 59L33 21L57 49L73 37L100 66V70H0Z" fill="#527b8c" /></svg></span><span class="travel-postcard-back" aria-hidden="true"><i></i><i></i><i></i></span></button>
+</div>

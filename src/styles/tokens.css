@@ -1,0 +1,37 @@
+:root {
+  --cream: #f7f3ea;
+  --ink: #25231f;
+  --sand: #eee8dc;
+  --yellow: #f4c84a;
+  --pink: #efa7b5;
+  --olive: #7c8061;
+  --terracotta: #c9795f;
+  --muted: #646157;
+  --line: #d8d2c6;
+  --font-body: 'Atkinson', Arial, sans-serif;
+  --font-display: Arial, Helvetica, sans-serif;
+  --font-editorial: Georgia, 'Times New Roman', serif;
+  --page-width: 1280px;
+  --page-gutter: clamp(24px, 5vw, 80px);
+  --section-space: clamp(80px, 9vw, 140px);
+  /* Motion knobs; pointer and drag limits live in scripts/portfolio.ts. */
+  --float-duration: 9s;
+  --shape-settle: 650ms;
+  --reveal-duration: 700ms;
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+}
+
+:root {
+  --forest: #304c3b;
+  --sage: #dce5d7;
+  --sage-mid: #9aac92;
+  --wood: #b98d68;
+  --atlantic: #628691;
+  --sky: #bcd6df;
+  --ocean: #527b8c;
+  --earworm-magenta: #d80090;
+  --earworm-action: #d80070;
+  --earworm-purple: #5020a0;
+  --earworm-dark: #101018;
+  --earworm-paper: #eadfe9;
+}

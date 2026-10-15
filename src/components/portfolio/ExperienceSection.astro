@@ -1,0 +1,38 @@
+---
+import { currentFocus, experience } from '../../data/portfolio';
+import WorkHeadingArt from './WorkHeadingArt.astro';
+import WorldTransition from './WorldTransition.astro';
+import SectionHeading from './SectionHeading.astro';
+import AvalonWorkstation from './AvalonWorkstation.astro';
+import FocusIllustration from './illustration/FocusIllustration.astro';
+import HistoryIllustration from './illustration/HistoryIllustration.astro';
+const focusKinds = ['system', 'insight', 'ux', 'engineering'] as const;
+---
+<section id="experience" class="experience-section section" data-chapter="experience" aria-labelledby="experience-heading">
+  <WorldTransition kind="forest-tech" />
+  <div class="container">
+    <SectionHeading number="02" label="Work experience" />
+    <div class="section-title-row experience-title-row"><h2 id="experience-heading">Work<br /><em>experience.</em></h2><WorkHeadingArt /></div>
+    <article class="current-role" data-reveal data-interaction>
+      <div class="role-meta"><span class="current-badge"><span class="status-dot"></span> Current role</span><h3>Avalon<br />Holographics</h3><p>June 2026 — Present</p><AvalonWorkstation /></div>
+      <div class="role-content">
+        <h4>Software Developer</h4>
+        <p class="role-intro">After two software development co-op terms, I joined Avalon full-time in June 2026. My work includes C++ development, UI/UX improvements, user feedback, and a unified design system.</p>
+        <div class="focus-grid">{currentFocus.map((focus, i) => <div class="focus-item">
+          <div class="focus-visual"><span class="focus-number">0{i + 1}</span><FocusIllustration kind={focusKinds[i]} /></div>
+          <div class="focus-copy"><h5>{focus.title}</h5><p>{focus.text}</p></div>
+        </div>)}</div>
+      </div>
+      <svg class="experience-connector" viewBox="0 0 1200 160" fill="none" aria-hidden="true" focusable="false">
+        <path d="M-20 112C130 63 231 151 410 113S681 53 843 100S1061 158 1220 60L1220 170H-20Z" fill="var(--pink)" opacity=".14" />
+        <path d="M-20 10C60 103 163 118 280 88S468 49 622 86S835 153 1010 87S1134 11 1220 27" stroke="var(--olive)" stroke-width="1.7" />
+        <path d="M623 86C745 83 830 112 943 68S1073 25 1122 42" stroke="var(--yellow)" stroke-width="1.8" stroke-dasharray="6 8" />
+        <circle cx="622" cy="86" r="7" fill="var(--ink)" />
+        <rect x="716" y="88" width="10" height="10" rx="1" fill="var(--yellow)" />
+        <rect x="1000" y="73" width="25" height="25" rx="2" fill="var(--yellow)" transform="rotate(-7 1012 85)" />
+        <circle cx="1127" cy="33" r="6" fill="var(--terracotta)" />
+      </svg>
+    </article>
+    <div class="experience-history">{experience.map((entry, i) => <article class={`past-role past-role--${i === 0 ? 'avalon' : 'bell'}`} data-reveal><div class="role-meta"><span class="timeline-dot" aria-hidden="true"></span><p class="chapter-label">{i === 0 ? 'Co-operative education' : 'Internships'}</p><h3>{entry.company}</h3><p>{entry.dates}</p><HistoryIllustration kind={i === 0 ? 'interface' : 'network'} /></div><div class="role-content"><h4>{entry.role}</h4><p>{entry.text}</p><div class="stats">{entry.stats.map(stat => <div><strong>{stat.value}</strong><span>{stat.label}</span></div>)}</div></div></article>)}</div>
+  </div>
+</section>
